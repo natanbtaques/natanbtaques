@@ -1,22 +1,21 @@
-name: Atualizar perfil
+name: GitHub-Profile-Summary-Cards
 
 on:
   schedule:
-    - cron: "0 6 * * *"
-  workflow_dispatch:
-  push:
-    branches: [main]
+    - cron: "0 0 * * *"   # roda 1x por dia
+  workflow_dispatch:       # permite rodar manualmente
 
 permissions:
-  contents: write
+  contents: write          # permite a action fazer commit/push
 
 jobs:
-  summary-cards:
+  build:
     runs-on: ubuntu-latest
+    name: generate
     steps:
+      - uses: actions/checkout@v4      # <-- este passo é essencial
       - uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           USERNAME: ${{ github.repository_owner }}
-          BRANCH_NAME: main
